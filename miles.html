@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kms to miles converter</title>
+    <style>
+        body{
+            background-color: greenyellow;
+            color: rgb(41, 11, 117);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1{
+            text-align: center;
+        }
+        .box{
+            border: 0px solid black;
+            background-color: antiquewhite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            box-shadow: 2px 2px 2px black;
+            border-radius: 15px;
+            width: 300px;
+            height: 200px;
+        }
+        p{
+            color: black;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        button{
+            width: 70px;
+            height: 40px;
+            text-align: center;
+            border: none;
+            background-color: rgb(191, 151, 227);
+            border-radius: 12px;
+        }
+        #km{
+            width: 200px;
+            height: 30px;
+            text-align: center;
+            border: none;
+            border-radius: 10px;
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Kms to Miles Converter</h1>
+    <div class="box">
+        <label for="km">Enter the KM: </label>
+        <input type="number" name="km" id="km" placeholder="km">
+        <button onclick="convert()">Convert</button>
+    </div>
+    <p id="res">Result: </p>
+</body>
+</html>

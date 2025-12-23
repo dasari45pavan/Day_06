@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KG ↔ LBS Converter</title>
+  <link rel="stylesheet" href="pro.css">
+</head>
+<body background="orange">
+  <div class="calculator">
+    <div class="title">
+      <h1>KG ↔ LBS</h1>
+      <div class="subtitle">Quick weight converter</div>
+    </div>
+
+    <div class="calc-row">
+      <label>Kilograms
+        <input type="number" id="kg" placeholder="Kilograms" step="any" inputmode="decimal" />
+      </label>
+      <label>Pounds
+        <input type="number" id="lbs" placeholder="Pounds" step="any" inputmode="decimal" />
+      </label>
+    </div>
+
+    <div class="box-controls">
+      <button class="btn" id="convert" type="button">Convert</button>
+      <button class="btn secondary" id="swap" type="button">Swap</button>
+      <button class="btn secondary" id="reset" type="button">Reset</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="label">Result</div>
+      <div class="amount" id="result">—</div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const kgEl = document.getElementById('kg');
+      const lbsEl = document.getElementById('lbs');
+      const resultEl = document.getElementById('result');
+      const convertBtn = document.getElementById('convert');
+      const swapBtn = document.getElementById('swap');
+      const resetBtn = document.getElementById('reset');
+      const container = document.querySelector('.calculator');
+
+      function show(msg){ resultEl.textContent = msg; }
+      function clearError(){ container.classList.remove('is-error'); }
+      function setError(){ container.classList.add('is-error'); }
+
+      function convert(){
+        clearError();
+        const kg = kgEl.value.trim();
+        const lbs = lbsEl.value.trim();
+
+        if (kg !== ''){
+          const k = parseFloat(kg);
+          if (isNaN(k)) return setError(), show('Invalid input');
+          const p = k * 2.2046226218; // precise
+          show(k + ' kg = ' + p.toFixed(2) + ' lbs');
+          lbsEl.value = p.toFixed(2);
+          return;
+        }
+
+        if (lbs !== ''){
+          const l = parseFloat(lbs);
+          if (isNaN(l)) return setError(), show('Invalid input');
+          const k = l / 2.2046226218;
+          show(l + ' lbs = ' + k.toFixed(2) + ' kg');
+          kgEl.value = k.toFixed(2);
+          return;
+        }
+
+        setError();
+        show('Enter a value in Kg or Lbs');
+      }
+
+      convertBtn.addEventListener('click', convert);
+      resetBtn.addEventListener('click', function(){
+        kgEl.value = '';
+        lbsEl.value = '';
+        clearError();
+        show('—');
+      });
+
+      swapBtn.addEventListener('click', function(){
+        const a = kgEl.value;
+        kgEl.value = lbsEl.value;
+        lbsEl.value = a;
+        convert();
+      });
+
+      
+      let typingTimer;
+      function liveConvert(e){
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(convert, 400);
+      }
+      kgEl.addEventListener('input', liveConvert);
+      lbsEl.addEventListener('input', liveConvert);
+
+
+      [kgEl, lbsEl].forEach(el => el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter') { e.preventDefault(); convert(); }
+      }));
+    })();
+  </script>
+</body>
+</html>

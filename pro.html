@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="pro.js"></script>
+    <link rel="stylesheet" href="pro.css">
+</head>
+<body>
+  <div class="calculator">
+    <div class="title">
+      <h1>SI Calculator</h1>
+      <div class="subtitle">Simple interest quick calc</div>
+    </div>
+
+    <div class="calc-row">
+      <label>Principal
+        <input type="number" id="principal" placeholder="Amount" />
+      </label>
+      <label>Rate (%)
+        <input type="number" id="rate" placeholder="Annual rate" />
+      </label>
+    </div>
+
+    <div class="calc-row">
+      <label>Time (years)
+        <input type="number" id="time" placeholder="Duration" />
+      </label>
+
+      <label>Type
+        <select id="type">
+          <option value="simple">Simple interest</option>
+          <option value="compound">Compound annually</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="calc" type="button">Calculate</button>
+      <button class="btn secondary" id="reset" type="button">Reset</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="label">Interest</div>
+      <div class="amount" id="output">—</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
